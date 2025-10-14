@@ -6,7 +6,6 @@ public class Animal {
     private int age;
     private boolean isMammal;
 
-    // Constructeur
     public Animal(String family, String name, int age, boolean isMammal) {
         this.family = family;
         setName(name);
@@ -14,13 +13,11 @@ public class Animal {
         this.isMammal = isMammal;
     }
 
-    // Getters
     public String getFamily() { return family; }
     public String getName() { return name; }
     public int getAge() { return age; }
     public boolean isMammal() { return isMammal; }
 
-    // Setters avec contraintes
     public void setName(String name) {
         if (name == null || name.isEmpty()) {
             throw new IllegalArgumentException("Le nom de l'animal ne peut pas être vide !");
@@ -45,5 +42,3 @@ public class Animal {
                 '}';
     }
 }
-
-

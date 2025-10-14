@@ -1,87 +1,83 @@
 package model;
 
 public class Zoo {
-    private final Animal[] animals;
     private String name;
     private String city;
-    private int compteur; // nombre actuel d’animaux
-    private static final int MAX_CAGES = 25;
+    private Animal[] animals;
+    private Aquatic[] aquaticAnimals;
+    private int animalCount;
+    private int aquaticCount;
+    private static final int MAX_ANIMALS = 25;
+    private static final int MAX_AQUATICS = 10;
 
     public Zoo(String name, String city) {
-        setName(name);
-        this.city = city;
-        this.animals = new Animal[MAX_CAGES];
-        this.compteur = 0;
-    }
-
-    public String getName() { return name; }
-    public String getCity() { return city; }
-    public int getCompteur() { return compteur; }
-
-    public void setName(String name) {
-        if (name == null || name.isEmpty()) {
-            throw new IllegalArgumentException("Le nom du zoo ne peut pas être vide !");
-        }
         this.name = name;
+        this.city = city;
+        this.animals = new Animal[MAX_ANIMALS];
+        this.aquaticAnimals = new Aquatic[MAX_AQUATICS];
+        this.animalCount = 0;
+        this.aquaticCount = 0;
     }
 
-    // Méthode pour vérifier si le zoo est plein
-    public boolean isFull() {
-        return compteur >= MAX_CAGES;
-    }
-
-    // Ajouter un animal avec unicité et capacité max
-    public boolean addAnimal(Animal animal) {
-        if (isFull()) {
-            System.out.println("❌ Le zoo est plein ! Impossible d’ajouter " + animal.getName());
-            return false;
-        }
-        for (int i = 0; i < compteur; i++) {
-            if (animals[i].getName().equalsIgnoreCase(animal.getName())) {
-                System.out.println("❌ L’animal " + animal.getName() + " existe déjà !");
-                return false;
+    public void addAnimal(Animal a) {
+        if (animalCount < MAX_ANIMALS) {
+            animals[animalCount++] = a;
+            if (a instanceof Aquatic) {
+                addAquaticAnimal((Aquatic) a);
             }
+        } else {
+            System.out.println("Zoo plein !");
         }
-        animals[compteur] = animal;
-        compteur++;
-        System.out.println("✅ Animal ajouté : " + animal.getName());
-        return true;
     }
 
-    // Supprimer un animal
-    public boolean removeAnimal(Animal animal) {
-        for (int i = 0; i < compteur; i++) {
-            if (animals[i].getName().equals(animal.getName())) {
-                for (int j = i; j < compteur - 1; j++) {
-                    animals[j] = animals[j + 1];
-                }
-                animals[compteur - 1] = null;
-                compteur--;
-                System.out.println("✅ Animal supprimé : " + animal.getName());
-                return true;
-            }
+    // ✅ Instruction 25
+    public void addAquaticAnimal(Aquatic aquatic) {
+        if (aquaticCount < MAX_AQUATICS) {
+            aquaticAnimals[aquaticCount++] = aquatic;
+        } else {
+            System.out.println("Tableau des animaux aquatiques plein !");
         }
-        System.out.println("❌ Animal non trouvé : " + animal.getName());
-        return false;
     }
 
     public void displayZoo() {
-        System.out.println("Zoo: " + name + " | Ville: " + city + " | Nombre de cages: " + MAX_CAGES);
+        System.out.println("Zoo : " + name + " à " + city);
     }
 
     public void displayAnimals() {
-        System.out.println("Animaux dans le zoo :");
-        for (int i = 0; i < compteur; i++) {
-            System.out.println(" - " + animals[i]);
+        System.out.println("Liste des animaux du zoo :");
+        for (int i = 0; i < animalCount; i++) {
+            System.out.println(animals[i]);
         }
     }
 
-    // Comparer deux zoos
-    public static Zoo comparerZoos(Zoo z1, Zoo z2) {
-        return z1.compteur >= z2.compteur ? z1 : z2;
+    // ✅ Instruction 26
+    public void makeAquaticsSwim() {
+        System.out.println("\nLes animaux aquatiques nagent :");
+        for (int i = 0; i < aquaticCount; i++) {
+            aquaticAnimals[i].swim();
+        }
+    }
+
+    // ✅ Instruction 27
+    public float maxPenguinDepth() {
+        float max = 0;
+        for (int i = 0; i < aquaticCount; i++) {
+            if (aquaticAnimals[i] instanceof Penguin) {
+                float depth = ((Penguin) aquaticAnimals[i]).getSwimmingDepth();
+                if (depth > max) max = depth;
+            }
+        }
+        return max;
+    }
+
+    // ✅ Instruction 28
+    public void countAquaticTypes() {
+        int dolphins = 0, penguins = 0;
+        for (int i = 0; i < aquaticCount; i++) {
+            if (aquaticAnimals[i] instanceof Dolphin) dolphins++;
+            if (aquaticAnimals[i] instanceof Penguin) penguins++;
+        }
+        System.out.println("\nNombre de dauphins : " + dolphins);
+        System.out.println("Nombre de pingouins : " + penguins);
     }
 }
-
-
-
-
